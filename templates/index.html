@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄❄️☃️ Christmas Quiz ☃️❄️🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #064420, #0b6623, #8b0000);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.13);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #ffdf70;
+    font-size: 32px;
+}
+
+.subtitle {
+    font-size: 17px;
+}
+
+.question {
+    font-size: 21px;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    background: white;
+    color: #064420;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #ffdf70;
+}
+
+.option.selected {
+    background: #ffdf70;
+    border: 3px solid #fff;
+}
+
+button.nav {
+    padding: 12px 22px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 10px;
+    background: #ffdf70;
+    color: #064420;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#result {
+    font-size: 24px;
+    color: #ffdf70;
+    margin: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎄❄️ Christmas Quiz ☃️🎅</h1>
+
+<p class="subtitle">
+Welcome to the Magical Christmas Quiz! 🎀🎁
+</p>
+
+<div id="quiz">
+
+<p id="progress"></p>
+
+<div class="question" id="question"></div>
+
+<div id="options"></div>
+
+<button class="nav" onclick="previousQuestion()">
+⬅️Previous
+</button>
+
+<button class="nav" onclick="nextQuestion()">
+Next ➡️
+</button>
+
+</div>
+
+<div id="resultBox" class="hidden">
+<h2>🎉🎊 Quiz Completed! 🎊🎉</h2>
+<div id="result"></div>
+<p id="message"></p>
+
+<button class="nav" onclick="restartQuiz()">
+🔄 Play Again
+</button>
+</div>
+
+<div class="footer">
+🎅❄️ Merry Christmas and Happy Holidays! ☃️🎄
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q: "1. When is Christmas celebrated?",
+options: ["December 25", "January 1", "November 25", "December 31"],
+answer: 0
+},
+
+{
+q: "2. What is Santa Claus famous for?",
+options: ["Cooking", "Giving gifts", "Playing football", "Painting"],
+answer: 1
+},
+
+{
+q: "3. What colour is Santa's traditional outfit?",
+options: ["Blue", "Green", "Red", "Yellow"],
+answer: 2
+},
+
+{
+q: "4. Where does Santa Claus traditionally live?",
+options: ["North Pole", "South Pole", "India", "Australia"],
+answer: 0
+},
+
+{
+q: "5. What do people decorate at Christmas?",
+options: ["Mango tree", "Christmas tree", "Coconut tree", "Banana tree"],
+answer: 1
+},
+
+{
+q: "6. What animals pull Santa's sleigh?",
+options: ["Horses", "Elephants", "Reindeer", "Camels"],
+answer: 2
+},
+
+{
+q: "7. What is traditionally placed on top of a Christmas tree?",
+options: ["A star", "A shoe", "A book", "A bell"],
+answer: 0
+},
+
+{
+q: "8. Which song is popular during Christmas?",
+options: ["Jingle Bells", "Happy Birthday", "Baby Shark", "Twinkle Twinkle"],
+answer: 0
+},
+
+{
+q: "9. What do people exchange during Christmas?",
+options: ["Gifts", "Homework", "Exams", "Shoes only"],
+answer: 0
+},
+
+{
+q: "10. What is the main message of Christmas?",
+options: ["Anger", "Love and kindness", "Fighting", "Sadness"],
+answer: 1
+}
+
+];
+
+let current = 0;
+let selected = {};
+
+function showQuestion() {
+
+    const q = questions[current];
+
+    document.getElementById("progress").innerText =
+    "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+
+    q.options.forEach((option, index) => {
+
+        html += `<button class="option ${selected[current] === index ? 'selected' : ''}"
+        onclick="selectAnswer(${index})">${option}</button>`;
+
+    });
+
+    document.getElementById("options").innerHTML = html;
+
+}
+
+function selectAnswer(index) {
+    selected[current] = index;
+    showQuestion();
+}
+
+function nextQuestion() {
+
+    if (selected[current] === undefined) {
+        alert("Please select an answer first!");
+        return;
+    }
+
+    if (current < questions.length - 1) {
+        current++;
+        showQuestion();
+    } else {
+        finishQuiz();
+    }
+
+}
+
+function previousQuestion() {
+
+    if (current > 0) {
+        current--;
+        showQuestion();
+    }
+
+}
+
+function finishQuiz() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+        if (selected[index] === q.answer) {
+            score++;
+        }
+    });
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("resultBox").classList.remove("hidden");
+
+    document.getElementById("result").innerText =
+    score + " / " + questions.length;
+
+    document.getElementById("message").innerText =
+    score >= 8 ? "Amazing🤩! You're a Christmas Star! ⭐✨️🎄":
+    score >= 5 ? "Great job🥳! Keep spreading Christmas joy! ❄️🎁" :
+    "Good try😊! Play again and have fun! ☃️🎅";
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+    selected = {};
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("resultBox").classList.add("hidden");
+
+    showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
